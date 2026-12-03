@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafu's Road 3.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="game">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">R</div>
+            <div>
+                <strong>RAFU'S ROAD</strong>
+                <small>ARCADE RACING 3.0</small>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div>
+                <small>SCORE</small>
+                <b id="score">00000</b>
+            </div>
+
+            <div>
+                <small>COINS</small>
+                <b id="coins">0</b>
+            </div>
+
+            <div>
+                <small>BEST</small>
+                <b id="best">00000</b>
+            </div>
+        </div>
+    </header>
+
+    <div class="top-actions">
+        <button id="cameraBtn">CHASE CAM</button>
+        <button id="soundBtn">♫ SOUND ON</button>
+    </div>
+
+    <div class="speed-panel">
+        <div class="speed-number">
+            <b id="speed">0</b>
+            <small>KM/H</small>
+        </div>
+
+        <div class="nitro-heading">
+            <span>NITRO BOOST</span>
+            <b id="nitroText">100%</b>
+        </div>
+
+        <div class="nitro-track">
+            <div id="nitroBar"></div>
+        </div>
+
+        <div class="checkpoint-text" id="checkpoint">
+            NEXT MILESTONE: 1000
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="menu">
+
+            <div class="menu-label">3D ARCADE RACING</div>
+
+            <h1>RAFU'S <span>ROAD</span></h1>
+
+            <p id="menuMessage">
+                Start your engine. Collect coins.
+                Avoid traffic. Become the road champion.
+            </p>
+
+            <div class="instructions">
+                <div><kbd>←</kbd> <kbd>→</kbd> STEER</div>
+                <div><kbd>SPACE</kbd> NITRO</div>
+                <div><kbd>C</kbd> CAMERA</div>
+            </div>
+
+            <button id="startBtn">START RACING →</button>
+
+            <p class="menu-footer">
+                BUILT FOR THE ROAD. MADE FOR SPEED.
+            </p>
+        </div>
+    </div>
+
+    <div class="mobile-controls">
+        <button id="leftBtn">◀</button>
+        <button id="mobileNitro">NITRO</button>
+        <button id="rightBtn">▶</button>
+    </div>
+
+    <div class="bottom-message">
+        COLLECT COINS <span>◆</span>
+        AVOID TRAFFIC <span>◆</span>
+        REACH MILESTONES
+    </div>
+
+    <div id="toast"></div>
+
+</div>
+
+<script type="module" src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101b2d;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+#game {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #8ac9e5;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.topbar {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 19px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    background: linear-gradient(
+        180deg,
+        rgba(5,12,27,.85),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #d8ff55;
+    color: #16211c;
+    font: 800 25px 'Orbitron';
+}
+
+.brand strong {
+    display: block;
+    font: 700 13px 'Orbitron';
+    letter-spacing: 2px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: #b7d0e3;
+    font: 9px 'Orbitron';
+    letter-spacing: 1px;
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+    text-align: right;
+}
+
+.stats small {
+    display: block;
+    color: #bed0df;
+    font: 9px 'Orbitron';
+}
+
+.stats b {
+    display: block;
+    margin-top: 5px;
+    font: 700 17px 'Orbitron';
+}
+
+.stats div:nth-child(2) b {
+    color: #ffdc54;
+}
+
+.top-actions {
+    position: absolute;
+    z-index: 6;
+    top: 95px;
+    right: 25px;
+    display: flex;
+    gap: 9px;
+}
+
+.top-actions button {
+    padding: 10px 14px;
+    color: white;
+    background: rgba(9,20,39,.75);
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
+    cursor: pointer;
+    font: 10px 'Orbitron';
+}
+
+.speed-panel {
+    position: absolute;
+    z-index: 5;
+    bottom: 22px;
+    left: 22px;
+    width: 190px;
+    padding: 15px;
+    color: white;
+    background: rgba(8,19,35,.84);
+    border: 1px solid #ffffff40;
+    border-radius: 13px;
+    backdrop-filter: blur(10px);
+}
+
+.speed-number {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.speed-number b {
+    font: 700 35px 'Orbitron';
+}
+
+.speed-number small {
+    color: #b9c9d5;
+    font: 10px 'Orbitron';
+}
+
+.nitro-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 13px;
+    font: 9px 'Orbitron';
+}
+
+.nitro-heading b {
+    color: #d8ff55;
+}
+
+.nitro-track {
+    height: 8px;
+    margin-top: 7px;
+    background: #3d4b5b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#nitroBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,#29caff,#d8ff55);
+    border-radius: 10px;
+    transition: width .1s;
+}
+
+.checkpoint-text {
+    margin-top: 12px;
+    color: #bdcbd8;
+    font: 8px 'Orbitron';
+}
+
+.overlay {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(5,13,26,.43);
+    transition: opacity .3s;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu {
+    width: min(470px,calc(100% - 35px));
+    padding: 37px;
+    text-align: center;
+    color: white;
+    border: 1px solid #ffffff55;
+    border-radius: 23px;
+    background: rgba(8,19,36,.91);
+    backdrop-filter: blur(17px);
+    box-shadow: 0 20px 70px #0006;
+}
+
+.menu-label {
+    color: #d8ff55;
+    font: 10px 'Orbitron';
+    letter-spacing: 3px;
+}
+
+.menu h1 {
+    margin: 19px 0;
+    font: 800 clamp(34px,8vw,55px) 'Orbitron';
+    letter-spacing: -2px;
+}
+
+.menu h1 span {
+    color: #d8ff55;
+}
+
+.menu p {
+    color: #bdccda;
+    line-height: 1.6;
+}
+
+.instructions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 27px 0;
+    color: #d4e0eb;
+    font: 9px 'Orbitron';
+}
+
+kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 25px;
+    padding: 3px;
+    margin-right: 3px;
+    border: 1px solid #71889d;
+    border-radius: 5px;
+}
+
+#startBtn {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #d8ff55;
+    color: #152015;
+    font: 800 12px 'Orbitron';
+    cursor: pointer;
+    transition: .2s;
+}
+
+#startBtn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.menu-footer {
+    margin-top: 18px;
+    font: 8px 'Orbitron';
+    letter-spacing: 2px;
+}
+
+.bottom-message {
+    position: absolute;
+    z-index: 3;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: white;
+    font: 9px 'Orbitron';
+    text-shadow: 0 2px 5px #000;
+}
+
+.bottom-message span {
+    color: #e6ff55;
+    margin: 0 7px;
+}
+
+.mobile-controls {
+    display: none;
+    position: absolute;
+    z-index: 7;
+    bottom: 85px;
+    left: 0;
+    right: 0;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.mobile-controls button {
+    width: 62px;
+    height: 62px;
+    color: white;
+    background: #0b1b2acc;
+    border: 1px solid #ffffff77;
+    border-radius: 50%;
+    font-size: 24px;
+    touch-action: none;
+}
+
+.mobile-controls #mobileNitro {
+    width: 78px;
+    height: 48px;
+    border-radius: 12px;
+    color: #d8ff55;
+    border-color: #d8ff55;
+    font: 10px 'Orbitron';
+}
+
+#toast {
+    position: absolute;
+    z-index: 9;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%,-10px);
+    padding: 13px 20px;
+    color: #e5ff71;
+    background: #101b2eee;
+    border: 1px solid #ffffff44;
+    border-radius: 30px;
+    font: 11px 'Orbitron';
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+@media(max-width:650px) {
+    .topbar {
+        padding: 12px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .brand strong {
+        font-size: 9px;
+    }
+
+    .brand small {
+        font-size: 7px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stats small {
+        font-size: 7px;
+    }
+
+    .stats b {
+        font-size: 12px;
+    }
+
+    .top-actions {
+        top: 70px;
+        right: 12px;
+    }
+
+    .speed-panel {
+        bottom: 12px;
+        left: 12px;
+        width: 145px;
+        padding: 10px;
+    }
+
+    .speed-number b {
+        font-size: 24px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .bottom-message {
+        font-size: 7px;
+    }
+
+    .menu {
+        padding: 25px 20px;
+    }
+}
